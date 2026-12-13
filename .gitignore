@@ -1,0 +1,142 @@
+# =====================================================================
+# Secrets: never commit real credentials
+# =====================================================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# =====================================================================
+# Python
+# =====================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+wheels/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# =====================================================================
+# Jupyter
+# =====================================================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# =====================================================================
+# Editors, OS, logs and temporary files
+# =====================================================================
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+tmp/
+temp/
+# VS Code "Code Runner" scratch file
+tempCodeRunnerFile.py
+
+# =====================================================================
+# RAG: vector databases and generated indexes
+# =====================================================================
+chroma-db/
+chroma_db/
+chroma/
+vector_db/
+vectorstore/
+faiss_index/
+*.faiss
+*.sqlite3
+
+# Private documents and datasets (keep these local)
+uploads/
+private_docs/
+datasets/
+# PDFs saved directly in rag/ (test uploads, personal documents such as a resume).
+# Sample PDFs used by the loaders live in rag/doc_loader/ and are NOT ignored.
+rag/*.pdf
+
+# =====================================================================
+# Model weights, caches and large generated files
+# =====================================================================
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.gguf
+.cache/
+*.zip
+*.tar.gz
+
+# =====================================================================
+# Additional security exclusions (added after the security audit)
+# =====================================================================
+# Streamlit secrets in ANY folder (the rule near the top only covers the repo root)
+**/.streamlit/secrets.toml
+secrets.toml
+
+# Environment-style files that are not named exactly ".env"
+# (".env.example" is NOT matched by these and stays tracked)
+*.env
+.envrc
+
+# SSH keys, certificates and tool credentials
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+*.p12
+*.pfx
+*.jks
+.netrc
+.pypirc
+
+# Cloud / OAuth credential files
+token.json
+tokens.json
+*_token.json
+*-token.json
+client_secret*.json
+*service-account*.json
+*-adminsdk*.json
+gcloud*key*.json
+
+# Local databases and pickles (may hold private or user data)
+*.db
+*.sqlite
+*.pkl
+
+# Copyrighted study material: never publish it
+rag/doc_loader/deeplearning.pdf
+
+# Python environment files
+.python-version
+
+# Node.js (if any frontend is added later)
+node_modules/
+npm-debug.log*
+
+# Additional generated files
+*.bak
+*.orig

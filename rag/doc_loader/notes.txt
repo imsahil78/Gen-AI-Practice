@@ -1,0 +1,40 @@
+
+What is Retrieval-Augmented Generation (RAG)?
+
+Retrieval-Augmented Generation, commonly called RAG, is a technique that combines information retrieval with a large language model.
+
+A RAG system first searches a collection of documents for information related to a user's question. It then provides the retrieved information to the language model as context. The model uses that context to generate an answer.
+
+Why is RAG useful?
+
+A language model may not know the contents of a private document or recently updated knowledge base. RAG helps the model answer questions using external documents without requiring the model to be retrained.
+
+Basic steps in a RAG pipeline:
+
+1. Load documents from sources such as TXT, PDF, or DOCX files.
+2. Split large documents into smaller text chunks.
+3. Convert chunks into vector embeddings.
+4. Store embeddings in a vector database.
+5. Retrieve relevant chunks when a user asks a question.
+6. Pass the retrieved context and question to the language model.
+7. Generate an answer based on the retrieved information.
+
+Example:
+
+Suppose a student uploads college notes and asks, "What is supervised learning?"
+
+The RAG application searches the uploaded notes, retrieves the section about supervised learning, and gives that text to the language model. The model then explains the topic using the retrieved notes.
+
+Important terms:
+
+Document: A unit of loaded content containing page_content and metadata.
+
+Chunk: A smaller section of a document.
+
+Embedding: A numerical representation of text that captures semantic meaning.
+
+Vector database: A database used to store and search embeddings.
+
+Retriever: A component that finds relevant document chunks.
+
+LLM: A large language model that generates natural-language responses.
